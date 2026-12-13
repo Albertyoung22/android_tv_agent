@@ -1,14 +1,15 @@
 apply plugin: 'com.android.application'
 
 android {
-    compileSdkVersion 33
+    namespace 'com.relaybell.mbcast'
+    compileSdk 34
 
     defaultConfig {
         applicationId "com.relaybell.mbcast"
-        minSdkVersion 19
-        targetSdkVersion 33
-        versionCode 23
-        versionName "2.3.0"
+        minSdk 21
+        targetSdk 34
+        versionCode 2539
+        versionName "2.5.39-TV"
     }
 
     buildTypes {
@@ -16,13 +17,24 @@ android {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
+        debug {
+            minifyEnabled false
+        }
     }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
+
+    packagingOptions {
+        resources {
+            excludes += ['/META-INF/{AL2.0,LGPL2.1}']
+        }
+    }
 }
 
 dependencies {
-    // 純原生 Android API，零外部重型依賴庫，保證老舊電視 (Android 4.4~14) 皆可順暢運作
+    // OkHttp 4.12: 支援 WebSocket (ws/wss)、Cloudflare 穿透隧道、HTTP/2 與自動重連
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
 }

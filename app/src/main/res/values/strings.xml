@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Mbcast 大電視端</string>
+    <string name="sleep_service_desc">允許 Mbcast 教室大螢幕端在收到主控端關機指令或定時排程時，直接關閉螢幕背光進入省電休眠。</string>
 </resources>
